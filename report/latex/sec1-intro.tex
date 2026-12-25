@@ -1,0 +1,64 @@
+\section{Introduction}
+
+\subsection{The band and why it matters}
+Every business morning at 9:15 the China Foreign Exchange Trade System publishes the central parity rate (the fix) for USD/CNY, and onshore spot may then trade at most 2\% above or below it. Writing the fix as $X_t$, the weak edge of the band (the weakest yuan level allowed that day) and the log distance from spot $S_t$ to it are
+\begin{equation}
+U_t = 1.02\,X_t, \qquad d_t = \ln\left(U_t / S_t\right).
+\end{equation}
+The band has never been breached: across 3,136 onshore trading days from 2014 to 2026, no 16:30 close fell outside it. Its level, however, changes every day. Since the August 2015 reform the fix has been anchored to the previous day's close and a currency-basket rule \cite{jwy2022}, so when the yuan weakens the fix tends to follow and the edge rises with it. Whether the band ever constrains spot is therefore an empirical question. It matters to anyone pricing yuan risk, because a credible edge limits how far the yuan can weaken, while a doubted one leaves more probability on large depreciations.
+
+\subsection{Why simple measures mislead}
+Three simple approaches give misleading answers. Black--Scholes at the at-the-money vol spreads probability smoothly across the edge, so it says a break is near-certain whenever spot sits close to the edge. Holding the edge at today's level ignores that the fix will move before the option expires. Looking only at onshore options cannot separate the effect of the band from macroeconomic conditions, because both move the same smile.
+
+\subsection{Questions and approach}
+The goal is to measure the band's credibility from option prices and to separate the band's own effect from the PBoC's wider defence of the yuan. The offshore market provides the control. The same currency trades in Hong Kong as CNH, with its own options but no band, so once CNH's weaker spot level is controlled for, any difference between the onshore and offshore smiles near the edge can be attributed to the band. The report asks three questions, all about one-month options unless stated:
+\begin{enumerate}
+  \item How much risk-neutral probability lies beyond the weak edge, with the edge frozen and with it moving with the fix?
+  \item Does the onshore smile show the signature of a credible target zone \cite{krugman1991,bertola1993}, and the offshore smile not?
+  \item What credibility does each market imply once the distribution is split into ``band holds'' and ``band breaks''?
+\end{enumerate}
+Data set the main limit, since the work uses a single licensed Bloomberg pull of daily closes with no intraday highs or lows and no currency-basket inputs, so a full structural model of the fix is out of reach. Within that limit, the report adds four things to existing work:
+\begin{itemize}
+  \item a daily, arbitrage-free panel of onshore and offshore smiles and risk-neutral densities from 2015 to 2026, with the market conventions of each market applied explicitly;
+  \item break probabilities with a moving edge, using a no-look-ahead tracking rule for the fix;
+  \item tests of target-zone signatures that use CNH as a control, with inference robust to overlapping option horizons; and
+  \item a validation of the same methods on the Hong Kong dollar peg, where the answer is known.
+\end{itemize}
+
+\subsection{Overview of the method}
+Figure~\ref{fig:pipeline} shows the pipeline. Each day's quotes are converted to strikes under each market's conventions, fitted with an arbitrage-free smile, and differentiated into a density. Break probabilities come from the part of the density beyond the edge, with the edge either frozen at today's level or moved by a tracking rule for the fix, and a mixture model then splits the density into a part where the band holds and a part where it breaks. Finally, regressions on distance to the edge compare the two markets.
+
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\small, minimum height=1.05cm, text width=2.6cm, fill=white},
+  hl/.style={box, fill=gray!12},
+  arr/.style={-{Stealth[length=2.2mm]}, thick},
+  node distance=0.45cm and 0.5cm]
+  \node[box] (q) {Daily quotes\\ATM, RR, BF\\CNY, CNH};
+  \node[box, right=of q] (c) {Conventions\\delta, ATM,\\strangle reading};
+  \node[box, right=of c] (s) {SVI smile\\arbitrage-free\\fit};
+  \node[box, right=of s] (d) {Risk-neutral\\density\\(Breeden--\\Litzenberger)};
+  \node[hl, below=1.0cm of d] (p) {Break\\probability,\\frozen and\\moving edge};
+  \node[hl, left=of p] (m) {Realignment\\mixture\\ $\pi$, fit error};
+  \node[hl, left=of m] (t) {Signature tests\\CNY vs CNH\\Newey--West};
+  \node[box, left=of t] (v) {Validation\\HKD peg,\\fix surprises};
+  \draw[arr] (q) -- (c); \draw[arr] (c) -- (s); \draw[arr] (s) -- (d);
+  \draw[arr] (d) -- (p); \draw[arr] (d.south west) -- (m.north east);
+  \draw[arr] (p) -- (m); \draw[arr] (m) -- (t); \draw[arr] (t) -- (v);
+\end{tikzpicture}
+\caption{Study architecture. The top row runs once per day, market, and tenor, and the shaded steps produce the measures compared in Section~\ref{sec:break}. The same pipeline is run on USD/HKD for validation.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Main findings}
+\begin{itemize}
+  \item On most days the band does not bind, because the fix follows spot and the edge rises as spot rises towards it. With the edge moving, the average one-month break probability is 3.2\% onshore, and option prices put more than negligible probability beyond the edge only within about 100 basis points of it.
+  \item Within 25 basis points of the edge (119 days, mostly in 2023--24), the one-month probability of ending beyond today's edge is about 30\% onshore and 47\% offshore. Almost all of the offshore excess comes from CNH's weaker level, since the gap shrinks to 0.4 percentage points when only the shape of the smile is compared.
+  \item Volatility and weak-side skew fall near the edge by similar amounts in both markets. CNH has no band, so this points to a credible defence through the fix rather than through the band.
+  \item Two effects are specific to the band: CNH trades weaker relative to CNY as spot nears the edge, and near the edge the onshore smile fits a truncated-plus-jump shape better than the offshore smile does.
+  \item On the Hong Kong dollar peg the same methods give 8--10\%, against about 3\% in a published structural model, so the yuan figures near the edge are upper bounds.
+  \item Offshore options react on the same day to a fix that is weaker than analysts expected, while onshore options do not.
+\end{itemize}
+
+\subsection{How the report is organised}
+Section~\ref{sec:background} explains how the fix and band work and what earlier studies found, and Section~\ref{sec:data} describes the data and each market's quoting conventions. Section~\ref{sec:dists} turns the quotes into smiles and risk-neutral distributions. The next two sections answer the questions in turn: Section~\ref{sec:break} measures how likely a break is, and Section~\ref{sec:sig} tests whether the onshore smile changes near the edge in ways the offshore smile does not. Section~\ref{sec:checks} tests the methods on the Hong Kong dollar peg and treats the fix as daily news, and Section~\ref{sec:concl} discusses what the results mean. Each section explains its method just before its results.

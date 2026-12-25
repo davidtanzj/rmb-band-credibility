@@ -1,0 +1,163 @@
+% All report figures (fig1 to fig18) with draft captions, in report order.
+% Needs graphicx. Figures are 6.3 in wide; include with width=\textwidth.
+% Generated in Step 12 from stage1/2/3_figures.tex, which are kept as the per-stage drafts.
+
+% ===================== Stage 1 =====================
+% Stage 1 figures with draft captions. \input this file, or copy the figures you need. Needs graphicx.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig1_spot_in_band.pdf}
+  \caption{USD/CNY 16:30 close relative to the daily fix. Positive values mean a yuan weaker than the fix. Between 11 August 2015 and November 2026, 122 closes fell within 25 basis points of the weak edge and none passed it; the nearest reached $+1.998\%$ on 16 January 2025. Source: Bloomberg, author's calculations.}
+  \label{fig:spot-in-band}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig2_implied_yields.pdf}
+  \caption{Three-month yuan interest rates implied by FX forwards under covered interest parity. The offshore rate peaked at 10.5\% on 11 January 2016. Source: Bloomberg, author's calculations.}
+  \label{fig:implied-yields}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig3_vol_and_skew.pdf}
+  \caption{One-month at-the-money volatility (top) and 25-delta risk reversal (bottom). A positive risk reversal means the market pays more for protection against a weaker yuan. Source: Bloomberg, author's calculations.}
+  \label{fig:vol-and-skew}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig4_smile_and_edge.pdf}
+  \caption{One-month smiles on 15 January 2025, when USD/CNY closed 1.7 pips inside the weak edge. Dots are derived from market quotes; lines are fitted SVI smiles. The shaded area lies beyond that day's edge. Source: Bloomberg, author's calculations.}
+  \label{fig:smile-and-edge}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig5_surfaces.pdf}
+  \caption{Implied volatility by tenor and delta on 28 September 2022, in per cent. The right panel shows offshore minus onshore, in volatility points. Source: Bloomberg, author's calculations.}
+  \label{fig:surfaces}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig6_svi_vs_vv.pdf}
+  \caption{Onshore one-month smile on 25 November 2026 under SVI and vanna--volga. Dots are derived from market quotes; vanna--volga uses the middle three only. No quotes exist in the shaded region. Source: Bloomberg, author's calculations.}
+  \label{fig:svi-vs-vv}
+\end{figure}
+
+% ===================== Stage 2 =====================
+% Stage 2 (Step 6) figures with draft captions. Needs graphicx.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig7_densities_edge_day.pdf}
+  \caption{Risk-neutral densities of USD/CNY at one-month expiry on 15 January 2025, from the fitted SVI smiles (Breeden--Litzenberger). The dashed line is that day's weak edge; the edge at expiry moves with the fix. Source: Bloomberg, author's calculations.}
+  \label{fig:densities-edge-day}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig8_cny_1m_range_vs_edge.pdf}
+  \caption{Onshore one-month risk-neutral distribution of USD/CNY at expiry: median and 5--95 and 1--99 percentile ranges, against the weak edge on the quote date. Source: Bloomberg, author's calculations.}
+  \label{fig:cny-1m-range-vs-edge}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig9_quantile_skew.pdf}
+  \caption{One-month quantile (Bowley) skewness of the risk-neutral distribution, $(q_{95}+q_{05}-2q_{50})/(q_{95}-q_{05})$. Positive values put more probability on a weaker yuan. Source: Bloomberg, author's calculations.}
+  \label{fig:quantile-skew}
+\end{figure}
+
+% Step 7 figures with draft captions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig10_break_prob_1m.pdf}
+  \caption{Risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends a one-month option's life above the onshore weak edge. Top: the edge stays at 1.02 times the quote-date fix. Bottom: the fix follows spot by a trailing one-year tracking rule, so the edge moves with it. Source: Bloomberg, author's calculations.}
+  \label{fig:break-prob-1m}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig11_break_prob_by_distance.pdf}
+  \caption{Median one-month break probability by the distance from the onshore 16:30 close to the weak edge on the quote date, frozen and moving fix. Source: Bloomberg, author's calculations.}
+  \label{fig:break-prob-by-distance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig12_calibration_frozen.pdf}
+  \caption{Frozen-fix break probability against outcomes, one-month options. Days are grouped by priced probability; the vertical axis is the share whose spot one month later ended above the quote-date edge. Overlapping horizons mean the groups are far from independent. Source: Bloomberg, author's calculations.}
+  \label{fig:calibration-frozen}
+\end{figure}
+
+% Step 8 figures with draft captions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig13_mixture_edge_day.pdf}
+  \caption{Onshore one-month risk-neutral density on 2 July 2024, when spot was 3 pips from the weak edge, and the two parts of the fitted realignment model: a band that holds (density cut off at the edge) and a break (density centred beyond it). The break part carries 41\% of the weight. Source: Bloomberg, author's calculations.}
+  \label{fig:mixture-edge-day}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig14_mixture_by_distance.pdf}
+  \caption{One-month realignment model by distance from the onshore 16:30 close to the weak edge. Left: median break weight. Right: median fit error of the model against the SVI smile, in vol points. Source: Bloomberg, author's calculations.}
+  \label{fig:mixture-by-distance}
+\end{figure}
+
+% ===================== Stage 3 =====================
+% Stage 3 figures with draft captions. Needs graphicx.
+
+% Step 9 figures with draft captions (Stage 3).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig15_vol_rr_by_distance.pdf}
+  \caption{One-month ATM implied volatility and 25-delta risk reversal, averaged by the distance from the onshore 16:30 close to the weak edge, 2015--2026. Source: Bloomberg, author's calculations.}
+  \label{fig:vol-rr-by-distance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig16_near_edge_effects.pdf}
+  \caption{Estimated shift within 0.5\% of the weak edge, one-month options, with 95\% intervals (Newey--West, 21 lags). Each regression controls for distance to the edge, CVIX, the CNH three-month implied yield, the 21-day change in the broad dollar, and the CNH--CNY spot gap. Gap is onshore minus offshore. Source: Bloomberg, author's calculations.}
+  \label{fig:near-edge-effects}
+\end{figure}
+
+% Step 10 figure with draft caption.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig17_event_gaps.pdf}
+  \caption{Onshore minus offshore around six episodes, one-month options, as changes from the mean of trading days $-20$ to $-6$. Left: CNH minus CNY spot. Middle: gap in the frozen-fix break probability. Right: the same gap with the CNH density moved to the CNY forward, so only the smile's shape differs. Source: Bloomberg, author's calculations.}
+  \label{fig:event-gaps}
+\end{figure}
+
+% Step 11 figure with draft caption.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig18_robustness.pdf}
+  \caption{Four headline results under each robustness check, one-month options, with 95\% intervals (Newey--West, or percentile intervals for the block bootstrap). Dark: interval excludes zero. Near the edge means within 0.5\% of it; only 47 such days remain once 2023--24 is dropped. Source: Bloomberg, author's calculations.}
+  \label{fig:robustness}
+\end{figure}
+
+% ===================== Extensions =====================
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig19_fix_surprise.pdf}
+  \caption{The fix as a daily signal. Left: the gap between the PBoC's USD/CNY fix and the analysts' survey forecast, averaged over 20 days (100 pips $=$ 0.01 CNY). Negative means the fix was set stronger for the yuan than the model predicted, so the PBoC was leaning against weakness; from 2026 it leans the other way. Right: same-day change in the 1M break probability (moving fix) and the realignment break weight $\pi$ for a fix 100 pips weaker than the day's expected value, with 95\% Newey--West intervals (lag 5). Offshore options react to fix news; onshore options do not. Sample June 2018 to November 2026.}
+  \label{fig:fix_surprise}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig20_hkd_peg.pdf}
+  \caption{The same pipeline applied to the Hong Kong dollar peg. Top: USD/HKD and the 7.75--7.85 convertibility zone. Bottom: three-month risk-neutral probability of the weak-side limit breaking, 21-day mean, by method. Flat-vol Black--Scholes probabilities of touching 7.85 run at 90--100\% whenever spot sits at the limit, although the peg never broke. Smile-based and mixture methods give about 8--10\% on average, against about 3\% in Jermann, Wei and Yue's target-zone model (2025), so smooth smile methods still overstate break odds for a credible peg.}
+  \label{fig:hkd_peg}
+\end{figure}

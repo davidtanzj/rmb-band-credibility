@@ -1,0 +1,84 @@
+\section{Break probabilities}\label{sec:break}
+This section answers the first and third questions. It prices the chance of ending beyond the weak edge under several assumptions about the edge, compares the prices with what happened, and then splits each day's distribution into a part where the band holds and a part where it breaks.
+
+\subsection{Measures compared}
+The break measures in Table~\ref{tab:measures} differ in what they assume about the edge and in how much of the smile they use, so comparing them separates the effect of the moving fix from the effect of the smile's shape.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{3.3cm}>{\raggedright\arraybackslash}p{3.2cm}>{\raggedright\arraybackslash}p{3.0cm}X}
+\toprule
+Measure & Edge at expiry & Distribution & Role \\
+\midrule
+Flat vol & Frozen & Lognormal at ATM vol & Naive benchmark \\
+SVI, frozen edge & Frozen, $1.02\,X_t$ & SVI density & Headline near the edge \\
+SVI, moving edge & Tracking rule for $X_T$ & SVI density & Headline on ordinary days \\
+Vanna--volga & Frozen & Vanna--volga density & Model check \\
+Campa--Chang bound & Frozen, both edges & Model-free & Is a sure band consistent? \\
+Realignment mixture $\pi$ & Frozen & Truncated lognormal plus jump & Credibility, $1-\pi$ \\
+\bottomrule
+\end{tabularx}
+\caption{Break measures compared. All are risk-neutral and computed daily for both markets against the onshore edge.}
+\label{tab:measures}
+\end{table}
+
+
+\subsection{Frozen and moving edge: method}
+The frozen-edge probability is $Q(S_T > U_t)$ from equation~\eqref{eq:tail}, with the onshore edge applied to both markets so that both markets are priced against the same level. It overstates the risk, because the edge at expiry will be $1.02\,X_T$ and the fix moves with spot. To allow for that movement I estimate a tracking rule for the fix over the option's horizon $h$:
+\begin{equation}
+\ln X_{t+h} - \ln X_t = \mu + \beta\,(\ln S_{t+h} - \ln S_t) + \varepsilon, \qquad \varepsilon \sim N(0,\sigma_\varepsilon^2).
+\end{equation}
+The rule is fitted by OLS on overlapping changes over the trailing 250 trading days, using post-reform data only and nothing after day $t$, with $\beta$ clipped to $[0, 0.95]$. A break at expiry means $S_T > 1.02\,X_T$, which, given $\varepsilon$, is
+\begin{equation}
+\ln S_T > \frac{\ln U_t + \mu + \varepsilon - \beta \ln S_t}{1 - \beta},
+\end{equation}
+and $\varepsilon$ is integrated out with 20-point Gauss--Hermite quadrature, treating it as independent of $S_T$.
+
+
+\subsection{Frozen and moving edge: results}
+Table~\ref{tab:bydist} and Figure~\ref{fig:headline} sort the probabilities by distance to the edge, and Figure~\ref{fig:break1m} shows them over time. With the edge frozen, the median one-month break probability is 8.6\% onshore and 10.2\% offshore, peaking in 2024 (17.1\% onshore) and falling to 0.2\% in 2026. The full-sample tracking coefficient $\beta$ is 0.86 at one month, so with the edge moving the onshore average is only 3.2\% and the median is close to zero. More than 100 basis points from the edge, a break would need a move of many standard deviations.
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_break_by_distance}
+\caption{One-month break probabilities by distance from the 16:30 close to the weak edge (medians, \%). Headline sample, default conventions. Nine days more than 300 bp from the edge are omitted.}
+\label{tab:bydist}
+\end{table}
+
+\begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth]{fig11_break_prob_by_distance.pdf}
+  \caption{Median one-month risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends above the onshore weak band edge, by the distance from the 16:30 close to the edge on the quote date. With the edge frozen at today's fix, probabilities rise steadily towards the edge. With the edge moving with the fix, the band carries option value only within about 100 basis points.}
+  \label{fig:headline}
+\end{figure}
+
+\figw{fig10_break_prob_1m.pdf}{Risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends a one-month option's life above the onshore weak edge. Top: the edge stays at 1.02 times the quote-date fix. Bottom: the fix follows spot by a trailing one-year tracking rule, so the edge moves with it.}{fig:break1m}
+
+Near the edge the moving-edge probability is higher than the frozen one (40.9\% against 30.3\% onshore), but the model causes the gap. Trailing estimates of $\beta$ fell to 0.51 in 2024 and 0.38 in 2025, so the fix was expected to follow spot only partly, while the fix's unexplained moves are scaled up by $1/(1-\beta)$. Without the noise term the near-edge median is 29.1\%, so near the edge the frozen figure is the headline.
+
+The frozen-edge event can be checked against outcomes, and on average the market priced it well: 10.5\% priced against 10.6\% realised onshore, and 13.2\% against 13.1\% offshore (Figure~\ref{fig:calib}). The days priced highest broke less often than priced (35\% priced and 23\% realised in the 30--50\% group), which fits a defended edge, although these days overlap heavily in time.
+
+Within 25 basis points of the edge, offshore options price a break 15 percentage points likelier than onshore options. Almost all of that gap comes from CNH's level rather than its smile, since on those days CNH spot traded a median 20 basis points weaker than CNY and its forward 33 basis points weaker. Moving the CNH density onto the CNY forward, so that only the smile's shape differs, shrinks the gap to 0.4 percentage points.
+
+\figw{fig12_calibration_frozen.pdf}{Frozen-edge break probability against outcomes, one-month options. Days are grouped by priced probability, and the vertical axis is the share whose spot one month later ended above the quote-date edge. Overlapping horizons mean the groups are far from independent.}{fig:calib}
+
+
+\subsection{A model-free bound}
+Campa and Chang \cite{campa1996} show that if the band surely holds, with $L \le S_T \le U$, a call cannot be worth more than a portfolio whose payoff is linear between the edges:
+\begin{equation}
+C(K) \le \frac{(F - L)(U - K)}{U - L}, \qquad L \le K \le U.
+\end{equation}
+I check the bound at the quoted strikes only, because a smooth smile always puts some mass beyond $U$ and extrapolated strikes would reject the bound by construction.
+
+The bound rejects a band that surely holds at today's edges on 80\% of one-month days onshore, 82\% offshore, and every three-month day. Given how closely the fix follows spot, the rejection mostly says that the market expects the edge to move, not that it expects the regime to break.
+
+\subsection{Realignment mixture}
+To split each day's distribution into ``holds'' and ``breaks'', I fit a two-part mixture in the spirit of Malz \cite{malz1996}. With probability $1-\pi$ the band holds and $S_T$ is lognormal truncated at today's edge, and with probability $\pi$ it breaks and $S_T$ is lognormal with a mean at or beyond the edge:
+\begin{equation}
+q(S_T) = (1-\pi)\,\frac{\ell(S_T;\,m_1,s_1)\,\mathbf{1}\{S_T \le U\}}{\Pr(S_T \le U)} + \pi\,\ell(S_T;\,m_2,s_2), \qquad \mathbb{E}_2[S_T] \ge U,
+\end{equation}
+where $\ell$ is a lognormal density. The mixture's mean is held at the forward, and its five parameters are fitted by least squares to the SVI call prices at nine strikes between the 10-delta put and call, weighted by vega so that errors are in vol units. $\pi$ is the implied break probability and $1-\pi$ the band's credibility. The fit error is a measure in its own right, because a smile that a truncated-plus-jump shape fits well is close to a distribution with an upper bound at the edge.
+
+The median one-month $\pi$ is 8.0\% onshore and 8.7\% offshore, close to the frozen-edge probabilities. By year it peaks at 16\% onshore in 2015 and at 12--15\% in 2022 and 2024, and it is under 1\% in 2025 and 2026. Within 25 basis points of the edge it is about 40\% onshore and 55\% offshore (Table~\ref{tab:bydist}), and Figure~\ref{fig:mixday} shows the fit on one such day. Far from the edge the model fits both markets about equally well, but within 25 basis points it fits the onshore smile much better, with a median error of 0.16 against 0.27 vol points (Figure~\ref{fig:mixdist}).
+
+\figw{fig13_mixture_edge_day.pdf}{Onshore one-month risk-neutral density on 2 July 2024, when spot was 3 pips from the weak edge, and the two parts of the fitted realignment model: a band that holds (density cut off at the edge) and a break (density centred beyond it). The break part carries 41\% of the weight.}{fig:mixday}
+
+\figw{fig14_mixture_by_distance.pdf}{One-month realignment model by distance from the onshore 16:30 close to the weak edge. Left: median break weight. Right: median fit error of the model against the SVI smile, in vol points.}{fig:mixdist}
+

@@ -1,0 +1,59 @@
+% Renminbi Band Credibility from FX Options: technical report.
+% Compiles with pdfLaTeX (Overleaf default). Figures are read from figs/ or ../figs/.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figs/}{../figs/}}
+\newcolumntype{C}{>{\centering\arraybackslash}X}
+\setlist{itemsep=2pt,topsep=4pt}
+\setlength{\emergencystretch}{2em}
+% Many full-width figures: allow more floats and let them fill more of a page
+\extrafloats{100}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.8}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.75}
+\setcounter{totalnumber}{4}
+
+% \figw{file}{caption}{label}: a full-width figure, caption below
+\newcommand{\figw}[3]{\begin{figure}[htbp]\centering
+  \includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+
+\begin{document}
+\begin{center}
+  {\LARGE Renminbi Band Credibility from FX Options:\\[4pt] Onshore vs Offshore Volatility Surfaces\par}
+  \vspace{14pt}
+  {\large David Tan Zhi Jian\par}
+  {\normalsize Independent research project\par}
+\end{center}
+\vspace{10pt}
+
+
+
+\begin{abstract}
+The People's Bank of China sets a USD/CNY fix every morning and lets onshore spot trade up to 2\% either side of it. This report measures how much probability option prices put on spot ending beyond the weak edge of that band, and whether the onshore market, which the band binds, prices the edge differently from the offshore market (CNH), which it does not. I fit about 33,000 arbitrage-free SVI smiles for both markets from August 2015 to November 2026, extract risk-neutral densities from them, and price a break with the edge frozen at today's fix and with the edge moving as the fix follows spot.
+
+The band is irrelevant on most days because the fix follows spot, so the edge rises as spot rises towards it. Within 25 basis points of the edge (119 days, mostly in 2023--24), the one-month probability of ending beyond today's edge is about 30\% onshore and 47\% offshore, and most of the offshore excess comes from CNH's weaker level rather than a different smile. Near the edge, volatility and skew fall by similar amounts in both markets, which points to a credible defence through the fix rather than through the legal band. Two effects specific to the band survive robustness checks. CNH trades weaker relative to CNY as spot nears the edge, and near the edge the onshore smile fits a truncated-plus-jump shape better than the offshore smile does.
+
+On the Hong Kong dollar peg the same methods give break probabilities of 8--10\%, against about 3\% in a published structural model, so the near-edge yuan figures are best read as upper bounds. A daily fix-surprise measure shows that offshore options react to fix news while onshore options do not.
+\end{abstract}
+
+\input{sec1-intro}
+\input{sec2-background}
+\input{sec3-data}
+\input{sec4-distributions}
+\input{sec5-break}
+\input{sec6-signatures}
+\input{sec7-checks}
+\input{sec8-conclusion}
+\input{references}
+\end{document}

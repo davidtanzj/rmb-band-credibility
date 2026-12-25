@@ -1,0 +1,53 @@
+\section{Data and market conventions}\label{sec:data}
+This section describes the data, how the sample was cleaned, and how each market's quoting conventions turn a quote into a strike. The conventions matter because on the days of interest the edge sits inside the quoted range, between the at-the-money and 25-delta call strikes.
+
+\subsection{Data}
+All market data come from one Bloomberg pull, downloaded daily from 1 January 2014 to 26 November 2026 with the Bloomberg Excel add-in on the NUS terminal (Table~\ref{tab:data}). The data are licensed through NUS's Bloomberg subscription and are not redistributed. Neither the raw series nor any table that lists their daily values is published with this report or its code, although the figures and summary statistics, which are derived results, are. Anyone with Bloomberg access can rebuild the dataset from the series in Table~\ref{tab:data}.
+
+\begin{table}[htbp]\centering\small
+\begin{tabularx}{\linewidth}{>{\raggedright\arraybackslash}p{4.0cm}X}
+\toprule
+Series & Detail \\
+\midrule
+Smiles, CNY and CNH & ATM, RR25, BF25, RR10, BF10 at 1W, 1M, 2M, 3M, 6M, 9M, 1Y; vol points \\
+Spot and forwards & CNY night close, CNY 16:30 official close, CNH spot; forward points in pips \\
+Fix & USD/CNY central parity; analysts' survey forecast of the fix from 1 June 2018 \\
+Rates & USD Fed funds OIS rates by tenor (simple, ACT/360) \\
+Controls & CVIX, broad dollar index, CNH implied yield \\
+Hong Kong dollar & USD/HKD spot, 3M forward points, 3M smile quotes \\
+\bottomrule
+\end{tabularx}
+\caption{Data. Sample 1 January 2014 to 26 November 2026: 3,136 onshore trading days, of which 2,743 fall in the headline sample from 11 August 2015.}
+\label{tab:data}
+\end{table}
+
+
+\subsection{Sample and cleaning}
+The headline sample starts on 11 August 2015, the day of the fix reform, because before it the fix sat about 2\% below spot by design. Distance to the edge uses the official 16:30 close, which is the price the fix formula itself uses, and the night close serves only as a robustness check. No value is filled or interpolated. An isolated one-day reversal, where a value jumps and returns the next day by more than six robust standard deviations while neighbouring tenors and the other market stay put, is set to missing and logged. That rule removed 135 of about 280,000 values (0.05\%), only 8 of them in the one- and three-month quotes. I drop the one-week tenor from smile work because its implied yields move 7.5 basis points per pip of forward points and 12\% of its onshore points are missing.
+
+Spot came close to the edge but never crossed it (Figure~\ref{fig:spot}). In the headline sample 122 closes fell within 25 basis points of the weak edge, and 119 of those days have one-month option data. The closest was 1.6 pips inside the edge, on 16 January 2025. Figures~\ref{fig:yields} and~\ref{fig:volskew} show the implied yields and the raw one-month smile quotes.
+
+\figw{fig1_spot_in_band.pdf}{USD/CNY 16:30 close relative to the daily fix. Positive values mean a yuan weaker than the fix, and the band allows $\pm2\%$. Between 11 August 2015 and November 2026, 122 closes fell within 25 basis points of the weak edge and none passed it, and the nearest reached $+1.998\%$ on 16 January 2025.}{fig:spot}
+
+\figw{fig2_implied_yields.pdf}{Three-month yuan interest rates implied by FX forwards under covered interest parity. The offshore rate spiked when the PBoC drained offshore liquidity, peaking at 10.5\% on 11 January 2016, while the onshore rate barely moved.}{fig:yields}
+
+\figw{fig3_vol_and_skew.pdf}{One-month at-the-money volatility (top) and 25-delta risk reversal (bottom). A positive risk reversal means protection against a weaker yuan costs more, and it turned negative in 2024--25, when spot sat closest to the edge.}{fig:volskew}
+
+
+\subsection{Market conventions}
+Smile quotes are given by delta rather than strike, so the conventions decide where each quote sits. I follow the published methodology where one exists \cite{reiswich2010,clark2011}:
+\begin{itemize}
+  \item Onshore CNY uses spot delta without premium adjustment and a delta-neutral-straddle ATM, which is the CFETS formula, because premiums are paid in yuan. Butterflies are read as smile strangles, which I confirmed by reproducing a published CFETS curve exactly.
+  \item Offshore CNH uses premium-adjusted spot delta, because interbank premiums are paid in dollars, and its butterflies are read as broker market strangles.
+\end{itemize}
+The opposite reading for each market is kept as a robustness check, though the choice moves strikes only a little. Spot versus forward delta shifts strikes by about 1 pip at one month, and premium adjustment shifts the ATM strike by a median 12 pips at one month and up to about 60 in stress. On the near-edge days the edge sits between the ATM and 25-delta call strikes (median call delta 0.36), and the convention moves that delta by at most 0.02.
+
+Outright forwards are $F = S + \text{points}/10{,}000$. Spot dates are T+2, maturities follow the modified-following rule on onshore business days, and covered interest parity gives the implied yuan rate
+\begin{equation}
+r_{\text{CNY}} = \left(\frac{F}{S}\left(1 + r_{\text{USD}}\frac{\tau}{360}\right) - 1\right)\frac{365}{\tau},
+\end{equation}
+with $\tau$ the days from spot date to delivery.
+
+
+\subsection{Implementation}
+The pipeline is written in Python with NumPy, SciPy, and pandas, with Newey--West OLS coded directly. Across both markets, six tenors, and both butterfly readings it fits 76,350 smiles, 33,429 of them in the headline sample under the default conventions, and the smile fit and the realignment fit each take about 8 minutes on 8 processes. For every onshore trading day, market, and tenor, the code reads the five quotes, spot, forward points, and USD rate, places the quotes on strikes under that market's conventions, and fits SVI with any arbitrage repaired. It then computes the density, the frozen-edge probability from equation~\eqref{eq:tail}, and the moving-edge probability, and fits the realignment mixture. The regressions, event windows, and robustness variants all run on this daily panel. Apart from the realised outcomes used to check calibration, no step uses information dated after the quote date, and the scripts in the repository rebuild every figure and table from the raw workbook.

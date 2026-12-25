@@ -1,0 +1,43 @@
+\section{From quotes to risk-neutral distributions}\label{sec:dists}
+Each day's five quotes per tenor give the market price of options at five strikes. This section fits a smooth, arbitrage-free smile through them and turns the smile into a full risk-neutral distribution for the exchange rate at expiry, from which every later measure is read.
+
+\subsection{Arbitrage-free smiles}
+Each day's five quotes become five vol--strike pairs (10-delta put, 25-delta put, ATM, 25-delta call, 10-delta call). Where a quote is a market strangle, I solve for the smile butterflies whose fitted smile reprices the broker strangle at its own strikes, so the conversion and the fit are consistent. Through these points I fit the SVI parameterisation of total implied variance $w = \sigma^2 T$ in log-moneyness $k = \ln(K/F)$ \cite{gatheral2014}:
+\begin{equation}
+w(k) = a + b\left(\rho\,(k-m) + \sqrt{(k-m)^2 + \sigma^2}\right).
+\end{equation}
+Two tests rule out static arbitrage. The butterfly test requires Durrleman's condition $g(k) \ge 0$, which is equivalent to a non-negative density, over $\pm 8$ ATM standard deviations, and the calendar test requires total variance to rise with maturity at every $k$. Smiles that fail are refitted with the constraint imposed, starting from the shortest tenor. On 34 offshore day-tenors in late 2015 the 10-delta conversion has no solution, so a three-parameter slice is fitted to the 25-delta and ATM points instead. As a check I also build the vanna--volga smile \cite{castagna2007} from the three middle quotes.
+
+
+\subsection{Risk-neutral densities}
+The Breeden--Litzenberger result \cite{breeden1978} gives the risk-neutral density as the second strike-derivative of the undiscounted call price, $q(K) = \partial^2 C / \partial K^2$. For SVI it has a closed form in $k$,
+\begin{equation}
+q(k) = \frac{g(k)}{\sqrt{2\pi w(k)}}\exp\left(-\tfrac{1}{2}d_2(k)^2\right), \qquad d_2(k) = -\frac{k}{\sqrt{w}} - \frac{\sqrt{w}}{2},
+\end{equation}
+and the probability of ending beyond a strike $K$ needs no integration:
+\begin{equation}
+Q(S_T > K) = N(d_2) - \phi(d_2)\,\frac{w'(k)}{2\sqrt{w(k)}}.
+\label{eq:tail}
+\end{equation}
+SVI's straight-line wings set ordinary skewness and kurtosis far beyond the quotes, so I summarise shape with quantile measures, chiefly Bowley skewness $(q_{95} + q_{05} - 2q_{50})/(q_{95} - q_{05})$.
+
+
+\subsection{Fit quality and what the distributions show}
+After repair no smile fails either arbitrage test, and 161 (0.5\%) are flagged because they miss a quote by more than 0.10 vol, almost all of them CNH smiles from August 2015 to early 2016. SVI is the main model because it extrapolates better. Given only the 25-delta and ATM points, it predicts the unseen 10-delta call with a median error of 0.05--0.06 vol at one month, against 0.08--0.09 for vanna--volga, whose density is negative somewhere on 3--4\% of one-month days. Every density integrates to one with the forward as its mean (median error 0.0001 pips at one month), and the 39 of 76,350 that dip slightly below zero beyond the tested range are flagged. No density has more than one hump.
+
+On the day spot came closest to the edge, the edge sat inside the quoted range near the 25-delta call (Figure~\ref{fig:smileedge}), so on the days that matter the break probability comes from quotes rather than extrapolation. Ordinary days are different. The edge lies beyond the one-month 10-delta call on 30\% of headline days, and past about three standard deviations the price of a call struck at the edge depends on the model (Figure~\ref{fig:svivv}). Figure~\ref{fig:surfaces} shows a full surface on a stress day.
+
+\figw{fig4_smile_and_edge.pdf}{One-month smiles on 15 January 2025, when USD/CNY closed 1.7 pips inside the weak edge. Dots are derived from market quotes, and lines are fitted SVI smiles. The shaded area lies beyond that day's edge.}{fig:smileedge}
+
+\figw{fig5_surfaces.pdf}{Implied volatility by tenor and delta on 28 September 2022, in per cent. The right panel shows offshore minus onshore, in volatility points.}{fig:surfaces}
+
+\figw{fig6_svi_vs_vv.pdf}{Onshore one-month smile on 25 November 2026 under SVI and vanna--volga. Dots are derived from market quotes, and vanna--volga uses the middle three only. No quotes exist in the shaded region.}{fig:svivv}
+
+Figures~\ref{fig:densities}--\ref{fig:bowley} summarise the densities. The one-month standard deviation of $S_T/F$ has a median of 1.5\% in both markets, and Bowley skewness is positive in most years, so the market usually puts more weight on a weaker yuan. In 2024 and 2025, with spot close to the edge, skewness turned negative in both markets (one-month medians of $-0.06$ and $-0.08$ onshore), which means the weak-yuan tail carried less probability than the strong-yuan tail.
+
+\figw{fig7_densities_edge_day.pdf}{Risk-neutral densities of USD/CNY and USD/CNH at one-month expiry on 15 January 2025, from the fitted SVI smiles. The dashed line is that day's weak edge, and the edge at expiry moves with the fix.}{fig:densities}
+
+\figw{fig8_cny_1m_range_vs_edge.pdf}{Onshore one-month risk-neutral distribution of USD/CNY at expiry: median and 5--95 and 1--99 percentile ranges, against the weak edge on the quote date.}{fig:range}
+
+\figw{fig9_quantile_skew.pdf}{One-month quantile (Bowley) skewness of the risk-neutral distribution. Positive values put more probability on a weaker yuan.}{fig:bowley}
+

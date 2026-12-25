@@ -1,0 +1,35 @@
+% Stage 3 figures with draft captions. Needs graphicx.
+
+% Step 9 figures with draft captions (Stage 3).
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig15_vol_rr_by_distance.pdf}
+  \caption{One-month ATM implied volatility and 25-delta risk reversal, averaged by the distance from the onshore 16:30 close to the weak edge, 2015--2026. Source: Bloomberg, author's calculations.}
+  \label{fig:vol-rr-by-distance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig16_near_edge_effects.pdf}
+  \caption{Estimated shift within 0.5\% of the weak edge, one-month options, with 95\% intervals (Newey--West, 21 lags). Each regression controls for distance to the edge, CVIX, the CNH three-month implied yield, the 21-day change in the broad dollar, and the CNH--CNY spot gap. Gap is onshore minus offshore. Source: Bloomberg, author's calculations.}
+  \label{fig:near-edge-effects}
+\end{figure}
+
+% Step 10 figure with draft caption.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig17_event_gaps.pdf}
+  \caption{Onshore minus offshore around six episodes, one-month options, as changes from the mean of trading days $-20$ to $-6$. Left: CNH minus CNY spot. Middle: gap in the frozen-fix break probability. Right: the same gap with the CNH density moved to the CNY forward, so only the smile's shape differs. Source: Bloomberg, author's calculations.}
+  \label{fig:event-gaps}
+\end{figure}
+
+% Step 11 figure with draft caption.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig18_robustness.pdf}
+  \caption{Four headline results under each robustness check, one-month options, with 95\% intervals (Newey--West, or percentile intervals for the block bootstrap). Dark: interval excludes zero. Near the edge means within 0.5\% of it; only 47 such days remain once 2023--24 is dropped. Source: Bloomberg, author's calculations.}
+  \label{fig:robustness}
+\end{figure}

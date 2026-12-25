@@ -1,0 +1,61 @@
+% Stage 2 (Step 6) figures with draft captions. Needs graphicx.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig7_densities_edge_day.pdf}
+  \caption{Risk-neutral densities of USD/CNY at one-month expiry on 15 January 2025, from the fitted SVI smiles (Breeden--Litzenberger). The dashed line is that day's weak edge; the edge at expiry moves with the fix. Source: Bloomberg, author's calculations.}
+  \label{fig:densities-edge-day}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig8_cny_1m_range_vs_edge.pdf}
+  \caption{Onshore one-month risk-neutral distribution of USD/CNY at expiry: median and 5--95 and 1--99 percentile ranges, against the weak edge on the quote date. Source: Bloomberg, author's calculations.}
+  \label{fig:cny-1m-range-vs-edge}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig9_quantile_skew.pdf}
+  \caption{One-month quantile (Bowley) skewness of the risk-neutral distribution, $(q_{95}+q_{05}-2q_{50})/(q_{95}-q_{05})$. Positive values put more probability on a weaker yuan. Source: Bloomberg, author's calculations.}
+  \label{fig:quantile-skew}
+\end{figure}
+
+% Step 7 figures with draft captions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig10_break_prob_1m.pdf}
+  \caption{Risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends a one-month option's life above the onshore weak edge. Top: the edge stays at 1.02 times the quote-date fix. Bottom: the fix follows spot by a trailing one-year tracking rule, so the edge moves with it. Source: Bloomberg, author's calculations.}
+  \label{fig:break-prob-1m}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig11_break_prob_by_distance.pdf}
+  \caption{Median one-month break probability by the distance from the onshore 16:30 close to the weak edge on the quote date, frozen and moving fix. Source: Bloomberg, author's calculations.}
+  \label{fig:break-prob-by-distance}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig12_calibration_frozen.pdf}
+  \caption{Frozen-fix break probability against outcomes, one-month options. Days are grouped by priced probability; the vertical axis is the share whose spot one month later ended above the quote-date edge. Overlapping horizons mean the groups are far from independent. Source: Bloomberg, author's calculations.}
+  \label{fig:calibration-frozen}
+\end{figure}
+
+% Step 8 figures with draft captions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig13_mixture_edge_day.pdf}
+  \caption{Onshore one-month risk-neutral density on 2 July 2024, when spot was 3 pips from the weak edge, and the two parts of the fitted realignment model: a band that holds (density cut off at the edge) and a break (density centred beyond it). The break part carries 41\% of the weight. Source: Bloomberg, author's calculations.}
+  \label{fig:mixture-edge-day}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\textwidth]{figs/fig14_mixture_by_distance.pdf}
+  \caption{One-month realignment model by distance from the onshore 16:30 close to the weak edge. Left: median break weight. Right: median fit error of the model against the SVI smile, in vol points. Source: Bloomberg, author's calculations.}
+  \label{fig:mixture-by-distance}
+\end{figure}

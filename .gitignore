@@ -1,0 +1,46 @@
+# Raw Bloomberg data: licensed, never push to a public remote
+data/raw/*
+!data/raw/.gitkeep
+*.xlsx
+*.xls
+*.csv
+*.parquet
+
+# Processed data can be regenerated from src/
+data/processed/*
+!data/processed/.gitkeep
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS and editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Derived summary tables are small, contain no raw series, and are part of the record
+!outputs/tables/*.csv
+
+# LaTeX build files
+report/latex/*.aux
+report/latex/*.log
+report/latex/*.out
+report/latex/*.toc
+report/latex/*.fls
+report/latex/*.fdb_latexmk
+report/latex/*.xdv
+report/latex/*.synctex.gz
+report/latex/*.bbl
+report/latex/*.blg
+*.zip
+report/latex/*.pdf
+
+# Tables of Bloomberg-derived values stay local (licence)
+outputs/tables/*.csv

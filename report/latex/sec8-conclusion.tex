@@ -1,0 +1,12 @@
+\section{Discussion and conclusion}\label{sec:concl}
+The band matters far less than its legal status suggests. The fix tracks spot, so the edge rises with spot on almost every day, and option prices put meaningful probability beyond it only within about 100 basis points. Near the edge, lower vol and lower weak-side skew appear in CNH as well as CNY, and since CNH has no legal band, they measure the credibility of the PBoC's wider defence (the fix, state-bank dollar sales, and tightening of offshore yuan liquidity) rather than of the band. The band's own effect is small. CNH trades weaker relative to CNY as spot nears the edge, and near the edge the onshore smile is closer than the offshore smile to a truncated distribution with a jump. The Hong Kong check adds a caution on size: smooth smiles overstate break probabilities at a credible limit, so the 30--40\% near-edge figures are upper bounds, though the factor is too rough and the two regimes too different to justify rescaling them.
+
+
+\subsection{Limitations}
+The results do not establish a general law of the band. Every probability is risk-neutral and so includes a risk premium. Only about 180 days lie within 0.5\% of the edge, 140 of them in 2023--24, and the two robust results weaken when those years are dropped. SVI cannot draw the pile-up of probability just inside a credible edge, and the moving-edge rule is estimated on real-world data but applied under the risk-neutral measure. The data also have no intraday highs or lows, the onshore vol quotes are Bloomberg BGN composites rather than CFETS trade prices, and CNH and the 16:30 close are taken at different times of day.
+
+\subsection{Further work}
+Two extensions would address the main gaps. A mixture with a mass of probability just inside the edge, calibrated first on the Hong Kong dollar where the answer is known, would correct the smooth-smile bias. A full two-pillar model of the fix based on the public CFETS basket weights would let the edge move by the PBoC's own rule instead of a statistical tracking rule.
+
+\section*{Data and code availability}
+The code, methods log, and summary tables are in the project repository, and the scripts in \texttt{src/} rebuild every figure and table from the raw Bloomberg workbook. The raw data are licensed and not included.

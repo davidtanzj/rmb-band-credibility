@@ -1,0 +1,56 @@
+\section{Band effects in the option smile}\label{sec:sig}
+The second question is whether option prices behave near the edge as target-zone theory predicts, and whether they do so onshore more than offshore. Because CNH trades the same currency without a band, any effect that appears equally in both markets reflects the PBoC's wider policy, and only the difference can be credited to the band.
+
+\subsection{Tests and inference}
+Target-zone theory predicts that near a credible edge volatility falls and the weak-side tail thins \cite{krugman1991}, and that these effects should be stronger in the market the band binds. For each market I regress a daily smile feature on the distance to the edge:
+\begin{equation}
+y_t = a + b\,d_t + c\,\mathbf{1}\{d_t < 0.5\%\} + \gamma' z_t + e_t,
+\end{equation}
+where $y_t$ is the ATM vol, the 25-delta risk reversal, Bowley skewness, or the mixture's fit error, and $d_t$ is in per cent. The controls $z_t$ are CVIX, the CNH three-month implied yield, the 21-day change in the broad dollar, and the CNH$-$CNY spot gap. The onshore-minus-offshore gap is regressed on the same right-hand side, so its coefficients give the differences directly.
+
+One-month options quoted on consecutive days cover almost the same month, so their errors are strongly autocorrelated. I therefore use Newey--West standard errors \cite{newey1987} with a lag $L$ equal to the option horizon, which is 21 trading days at one month:
+\begin{equation}
+\hat{S} = \sum_t \hat{g}_t\hat{g}_t' + \sum_{l=1}^{L}\left(1 - \frac{l}{L+1}\right)\sum_t\left(\hat{g}_t\hat{g}_{t-l}' + \hat{g}_{t-l}\hat{g}_t'\right), \qquad \hat{g}_t = x_t \hat{e}_t.
+\end{equation}
+As a second check, a moving-block bootstrap \cite{kunsch1989} resamples 21- and 63-day blocks.
+
+
+\subsection{Target-zone signatures}
+Table~\ref{tab:signature} and Figures~\ref{fig:volrr} and~\ref{fig:neareffects} report the signature regressions. The theory's prediction that vol rises steadily with distance from the edge fails, since $b$ is negative in both markets. Within 0.5\% of the edge, however, vol is lower by 0.93 points onshore and 1.17 offshore. The risk reversal and Bowley skewness both fall as spot nears the edge, by about 0.26 vol points and 0.065 per 1\% of distance. None of the gap coefficients for vol, the risk reversal, or skewness is significant, so these effects are the same in both markets. The one band-specific signature is in the shape of the smile: within 0.5\% of the edge the realignment model fits the onshore smile 0.080 vol points better than the offshore smile ($t = -3.9$), even after controlling for CNH's weaker level.
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_signature}
+\caption{Target-zone signatures, one-month options. Coefficients with Newey--West $t$-statistics (lag 21) in brackets; bold if $|t| \ge 1.96$. Controls: CVIX, the CNH 3M implied yield, the 21-day change in the broad dollar, and the CNH$-$CNY spot gap. Gap is CNY minus CNH. About 2,540--2,570 days, 183 within 0.5\% of the edge.}
+\label{tab:signature}
+\end{table}
+
+\figw{fig15_vol_rr_by_distance.pdf}{One-month ATM implied volatility and 25-delta risk reversal, averaged by the distance from the onshore 16:30 close to the weak edge, 2015--2026.}{fig:volrr}
+
+\figw{fig16_near_edge_effects.pdf}{Estimated shift within 0.5\% of the weak edge, one-month options, with 95\% Newey--West intervals (21 lags). Gap is onshore minus offshore.}{fig:neareffects}
+
+
+\subsection{The onshore--offshore gap and event windows}
+Table~\ref{tab:gaps} regresses each onshore-minus-offshore gap on distance alone and on a near-edge indicator. The vol and risk-reversal gaps do not widen near the edge. The raw break-probability gap widens by 4.3 percentage points per 1\% closer, but the shape-only gap does not, which confirms that CNH's level drives the widening. The clearest band effect is in spot itself, with CNH trading 6.5 basis points weaker relative to CNY for every 1\% closer to the edge.
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_gaps}
+\caption{Onshore--offshore gaps and distance to the edge, one-month options. Newey--West $t$-statistics (lag 21) in brackets; bold if $|t| \ge 1.96$. ``Per 1\% of distance'': coefficient on $d_t$ alone. ``Within 0.5\%'': coefficient on the indicator, controlling for $d_t$. Shape-only gap: the CNH density moved to the CNY forward.}
+\label{tab:gaps}
+\end{table}
+
+Event windows give the same result (Figure~\ref{fig:events}). The six episodes are the August 2015 reform, the August 2019 break of 7.0, and the first days within 50 basis points of the edge after at least 40 days away (September 2022, August 2023, March 2024, and December 2024). On the event day the spot gap jumps by 43 to 90 basis points and the raw break-probability gap falls by 11 to 24 percentage points, while the shape-only gap moves by less than 2.5 percentage points with no consistent sign. In September 2022 CNH briefly closed 115 to 142 basis points stronger than the 16:30 close. That figure is an artefact of the two markets closing at different times on days when CNH reversed sharply, and against live onshore spot the gap is 38 to 53 basis points.
+
+\figw{fig17_event_gaps.pdf}{Onshore minus offshore around six episodes, one-month options, as changes from the mean of trading days $-20$ to $-6$. Left: CNH minus CNY spot. Middle: gap in the frozen-edge break probability. Right: the same gap with the CNH density moved to the CNY forward, so only the smile's shape differs.}{fig:events}
+
+
+\subsection{Robustness}
+Near-edge days are few and clustered, with 140 of the 183 in 2023--24, so Table~\ref{tab:robust} and Figure~\ref{fig:robust} re-estimate the headline results nine ways. The shape gap near the edge and the spot gap survive every variant except dropping 2023--24, which leaves only 47 near-edge days. The risk-reversal slope survives every inference variant but reverses within years once year fixed effects are added, so it is a pattern across years rather than an effect that repeats each time spot approaches the edge. Vol compression near the edge is fragile, especially onshore, and largely reflects the calm, tightly managed period of 2023--24.
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_robustness}
+\caption{Headline one-month results under nine variants; bold if significant at 5\%. Fit gap: onshore minus offshore mixture fit error within 0.5\% of the edge (vol points). Spot gap: CNH minus CNY spot per 1\% of distance (bp). RR slope: onshore risk reversal per 1\% of distance. Vol near edge: ATM vol within 0.5\% of the edge.}
+\label{tab:robust}
+\end{table}
+
+\figw{fig18_robustness.pdf}{Four headline results under each robustness check, one-month options, with 95\% intervals (Newey--West, or percentile intervals for the block bootstrap). Dark: interval excludes zero. Only 47 near-edge days remain once 2023--24 is dropped.}{fig:robust}
+

@@ -1,0 +1,30 @@
+\section{Validation and an extension}\label{sec:checks}
+Two further checks put the results in context. The first runs the whole pipeline on a peg whose credibility is known, to measure how far smile-based methods overstate break risk. The second uses analysts' forecasts of the fix to test whether option prices respond to the PBoC's daily signal.
+
+\subsection{Validation on the Hong Kong dollar peg}
+A method that prices break risk should give a small number for an arrangement known to be credible. The Hong Kong dollar has been held between 7.75 and 7.85 per US dollar since 2005, and because the limit never moves, the frozen-edge case is exact. I ran the same pipeline on three-month USD/HKD options for 3,316 days from 2014 to 2026 with the offshore conventions. Every smile fitted, and the broker strangles were repriced to within 0.03 vol at the 95th percentile.
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_hkd}
+\caption{Three-month risk-neutral probability of USD/HKD breaking 7.85 (means, \%). Flat vol: Black--Scholes at the ATM vol; ``touch'' is the probability of reaching 7.85 before expiry, ``end'' of ending above it. Mixture: the realignment model with the edge at 7.85.}
+\label{tab:hkd}
+\end{table}
+
+A flat-vol touch probability says a break is close to certain whenever spot sits at 7.85 (94\% on those 495 days), yet the peg held every time (Table~\ref{tab:hkd}, Figure~\ref{fig:hkd}). Jermann, Wei, and Yue \cite{jwy2025} report that Black--Scholes implies an average 90-day probability of about 67\% over 2007--25, against about 3\% in their target-zone model. I could not reproduce their 67\% because I have not seen their exact definition, and my touch measure reaches 66--70\% only in the years HKD sat at the limit (2018, 2019, and 2022). Smile-based methods do much better, averaging 8--10\%, but they still give roughly three times the structural model's average. A smooth smile spreads probability across the limit, whereas under a credible peg the distribution concentrates probability just below it.
+
+\figw{fig20_hkd_peg.pdf}{The pipeline applied to the Hong Kong dollar peg. Top: USD/HKD and the 7.75--7.85 convertibility zone. Bottom: three-month risk-neutral probability of breaking the weak-side limit, 21-day mean, by method.}{fig:hkd}
+
+
+\subsection{The fix as a daily signal}
+The analysts' survey forecast of the fix measures how far the PBoC sets the fix away from what the market expects. The surprise is the fix minus the survey, in pips, and a negative surprise means the fix was set stronger for the yuan than predicted. The innovation is the surprise minus its trailing 20-day median, and the lean is its 20-day mean, both in units of 100 pips. Because the fix is published at 9:15 and both markets close later that day, the same-day change in an option measure is its response to the fix. The lean averaged 779 pips stronger than the survey in 2024 and 444 in 2025, then flipped to 343 pips weaker in 2026 as the PBoC began setting the fix weaker than expected to resist yuan appreciation (Figure~\ref{fig:fixsurprise}).
+
+\begin{table}[htbp]\centering\small
+\input{tables/tab_fix_surprise}
+\caption{The fix surprise and option-implied measures, June 2018 to November 2026, per 100 pips; $t$-statistics in brackets, bold if $|t| \ge 1.96$. Lean: levels controlling for distance, Newey--West lag 21. Daily innovation: same-day changes, Newey--West lag 5. About 2,000 days.}
+\label{tab:fix}
+\end{table}
+
+Offshore options react to fix news, but onshore options do not. A fix 100 pips weaker than expected raises the offshore break weight by 0.30 percentage points and widens CNH's discount on the same day ($t = 2.9$ and $3.6$), while the onshore responses are not significant. Holding distance fixed, a fix set further on the strong side of the forecast lowers the 25-delta risk reversal in both markets even within years (by 0.04 and 0.05 vol points per 100 pips), so the market pays less for weak-yuan protection when the PBoC sets the fix further on the strong side. The level regressions also show strong-side fixes and high break probabilities occurring together, but the causation probably runs the other way, because the PBoC sets the fix furthest on the strong side when depreciation pressure is highest (Table~\ref{tab:fix}).
+
+\figw{fig19_fix_surprise.pdf}{Left: the fix minus the analysts' survey forecast, averaged over 20 days (100 pips $=$ 0.01 CNY). Negative values mean a fix stronger for the yuan than predicted. Right: same-day change in the one-month moving-edge break probability and the break weight $\pi$ for a fix 100 pips weaker than expected, with 95\% Newey--West intervals (lag 5).}{fig:fixsurprise}
+
