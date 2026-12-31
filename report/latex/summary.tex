@@ -1,0 +1,76 @@
+% One-page summary, placed after the title page.
+\newcommand{\sumhead}[1]{{\large\bfseries #1\par}\vspace{7pt}}
+\newcommand{\sumrow}[3]{\noindent
+  \begin{minipage}[c]{1.65in}\raggedright\fontsize{17}{20}\selectfont\bfseries\color{#1}#2\end{minipage}\hfill
+  \begin{minipage}[c]{4.7in}\raggedright #3\end{minipage}\par}
+
+\definecolor{son}{HTML}{A8443A}
+\definecolor{soff}{HTML}{4A6A8A}
+\definecolor{sgold}{HTML}{94702B}
+\begingroup\setlength{\parindent}{0pt}\setlength{\parskip}{0pt}
+\begin{center}\Large\bfseries Summary\end{center}
+
+{\large China lets the yuan trade only 2\% either side of a rate it sets each morning. Do option prices show that traders believe in that limit?\par}
+\vfill
+
+\sumhead{How it works}
+\begin{center}
+\begin{tikzpicture}[font=\small]
+  % the band
+  \node[font=\small\bfseries] at (2.9,3.3) {The band moves with the market};
+  \fill[sgold!14] (0,1.95) -- (5.8,2.75) -- (5.8,0.95) -- (0,0.15) -- cycle;
+  \draw[sgold,line width=1.2pt] (0,1.95) -- (5.8,2.75);
+  \draw[sgold,line width=1.2pt] (0,0.15) -- (5.8,0.95);
+  \draw[dashed] (0,1.05) -- (5.8,1.85);
+  \draw[son,line width=1.4pt] plot[smooth] coordinates {(0,1.1) (0.8,1.45) (1.6,1.5) (2.4,1.95) (3.2,1.9) (4.0,2.3) (4.9,2.28) (5.8,2.55)};
+  \node[sgold!85!black,anchor=south west] at (0,2.3) {Weak edge (+2\%)};
+  \node[anchor=north west] at (3.0,1.4) {Daily fix};
+  \node[son,anchor=north west] at (0.2,1.0) {Yuan per dollar};
+  % the distribution
+  \begin{scope}[xshift=8cm,yshift=0.15cm]
+    \node[font=\small\bfseries] at (2.9,3.15) {Options give the odds of a break};
+    \fill[son!70] (4.0,0) -- plot[domain=4.0:5.8,samples=40] (\x,{2.3*exp(-((\x-2.9)^2)/1.5)}) -- (5.8,0) -- cycle;
+    \draw[line width=1.2pt] plot[domain=0.1:5.8,samples=70] (\x,{2.3*exp(-((\x-2.9)^2)/1.5)});
+    \draw (0,0) -- (6,0);
+    \draw[sgold,line width=1.2pt] (4.0,0) -- (4.0,2.6);
+    \node[sgold!85!black,anchor=west] at (4.05,2.4) {Weak edge};
+    \node[son,anchor=west,align=left] at (4.65,1.1) {Chance of\\a break};
+    \node[below] at (2.9,0) {Where the yuan could be in a month};
+  \end{scope}
+\end{tikzpicture}
+\end{center}
+\vfill
+
+\sumhead{Chance of being beyond today's weak edge a month later}
+\begin{center}
+\begin{tikzpicture}[font=\small,y=0.052cm]
+  \foreach \x/\a/\b/\t in {
+    0/30/47/{Under 0.25\%},
+    2.9/31/35/{0.25 to 0.5\%},
+    5.8/21/23/{0.5 to 1\%},
+    8.7/10/11/{1 to 2\%},
+    11.6/6/7/{2 to 3\%}}{
+    \fill[son] (\x,0) rectangle +(0.85,\a);
+    \fill[soff] (\x+0.95,0) rectangle +(0.85,\b);
+    \node[above] at (\x+0.42,\a) {\a\%};
+    \node[above] at (\x+1.38,\b) {\b\%};
+    \node[below] at (\x+0.9,-1) {\t};}
+  \draw (-0.4,0) -- (13.8,0);
+  \node[below] at (6.7,-9.5) {How far the yuan is from the edge};
+  \fill[son] (8.6,41) rectangle +(0.35,6); \node[right] at (9,44) {Onshore (has the band)};
+  \fill[soff] (8.6,30) rectangle +(0.35,6); \node[right] at (9,33) {Offshore (no band)};
+\end{tikzpicture}
+\end{center}
+\vfill
+
+\sumhead{What I found}\vspace{3pt}
+\sumrow{son}{3.2\%}{On most days the band hardly matters. Once the edge is allowed to move with the fix, the average onshore chance of a break is this small.}
+\vspace{11pt}
+\sumrow{soff}{30\% and 47\%}{Right beside the edge the odds jump, and more so offshore, mostly because the offshore yuan is already weaker.}
+\vspace{11pt}
+\sumrow{sgold}{Both calm}{Near the edge, volatility falls in both markets, even though only one has the band. Traders seem to trust China's wider defence of the yuan and not the band itself.}
+\vfill
+
+\textbf{Main caution.} The near-edge odds are upper limits. On Hong Kong's peg the same method gives about three times a published model's figure.\par
+\endgroup
+\clearpage

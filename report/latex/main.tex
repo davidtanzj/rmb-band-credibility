@@ -28,23 +28,41 @@
 \newcommand{\figw}[3]{\begin{figure}[htbp]\centering
   \includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
 
+% Abstract set at 12pt across the full text width, on its own page.
+\renewenvironment{abstract}%
+  {\begin{center}\Large\bfseries\abstractname\end{center}\vspace{4pt}%
+   \fontsize{12}{15.5}\selectfont\setlength{\parindent}{0pt}\setlength{\parskip}{9pt}}%
+  {\par\clearpage}
+
 \begin{document}
+\vspace*{\fill}
 \begin{center}
-  {\LARGE Renminbi Band Credibility from FX Options:\\[4pt] Onshore vs Offshore Volatility Surfaces\par}
+  {\fontsize{24}{30}\selectfont Renminbi Band Credibility\\ from FX Options\par}
+  \vspace{8pt}
+  {\fontsize{18}{23}\selectfont Onshore vs Offshore Volatility Surfaces\par}
   \vspace{14pt}
   {\large David Tan Zhi Jian\par}
   {\normalsize Independent research project\par}
+  \vspace{50pt}
+  {\large\bfseries The onshore yuan inside its 2\% band\par}
+  \vspace{8pt}
+  \includegraphics[width=\linewidth]{fig1_spot_in_band}
 \end{center}
-\vspace{10pt}
+\vspace*{21pt}\vspace*{\fill}
+\thispagestyle{empty}
+\clearpage
 
-
-
+\input{summary}
 \begin{abstract}
-The People's Bank of China sets a USD/CNY fix every morning and lets onshore spot trade up to 2\% either side of it. This report measures how much probability option prices put on spot ending beyond the weak edge of that band, and whether the onshore market, which the band binds, prices the edge differently from the offshore market (CNH), which it does not. I fit about 33,000 arbitrage-free SVI smiles for both markets from August 2015 to November 2026, extract risk-neutral densities from them, and price a break with the edge frozen at today's fix and with the edge moving as the fix follows spot.
+Every morning the People's Bank of China (PBoC) sets a reference rate for the dollar against the yuan, called the fix, and onshore trading may move at most 2\% either side of it. If traders believe in that band, option prices should put little weight on the yuan ending beyond its weak edge. This report measures how much weight they do put there, and separates the effect of the band from the PBoC's wider defence of the currency. The offshore yuan (CNH) makes the comparison possible, because it is the same currency with its own options but no band, unlike the onshore yuan (CNY).
 
-The band is irrelevant on most days because the fix follows spot, so the edge rises as spot rises towards it. Within 25 basis points of the edge (119 days, mostly in 2023--24), the one-month probability of ending beyond today's edge is about 30\% onshore and 47\% offshore, and most of the offshore excess comes from CNH's weaker level rather than a different smile. Near the edge, volatility and skew fall by similar amounts in both markets, which points to a credible defence through the fix rather than through the legal band. Two effects specific to the band survive robustness checks. CNH trades weaker relative to CNY as spot nears the edge, and near the edge the onshore smile fits a truncated-plus-jump shape better than the offshore smile does.
+I turn daily Bloomberg option quotes for both markets, from August 2015 to November 2026, into about 33,000 smooth volatility curves, and from each curve I extract the probabilities the market attaches to future exchange rates. These give the chance of ending beyond the weak edge, first with the edge held at today's level and then with it moving as the fix follows the market. I then test whether onshore options behave differently from offshore ones as the yuan nears the edge.
 
-On the Hong Kong dollar peg the same methods give break probabilities of 8--10\%, against about 3\% in a published structural model, so the near-edge yuan figures are best read as upper bounds. A daily fix-surprise measure shows that offshore options react to fix news while onshore options do not.
+On most days the band hardly matters, because the fix follows the market and the edge moves away as the yuan weakens towards it. Allowing for that, the average chance of being beyond the edge a month later is 3.2\% onshore. Very close to the edge (within 0.25\%, on 119 days, mostly in 2023--24), the chance of ending beyond today's edge rises to about 30\% onshore and 47\% offshore. Almost all of that difference exists because CNH already trades weaker.
+
+Near the edge, volatility and the extra price paid for protection against a weaker yuan fall by similar amounts in both markets. CNH has no band, so this points to trust in the PBoC's wider defence and not in the band itself. The band leaves two smaller marks of its own: CNH weakens relative to CNY as the edge nears, and onshore option prices look more like a market with a limit that either holds or breaks sharply. Both results lean on 2023--24, when most of the near-edge days fall.
+
+Two further checks put the numbers in context. On the Hong Kong dollar peg, which has held throughout, the same methods give break probabilities of 8--10\%, against about 3\% in a published structural model, so the yuan figures near the edge are best read as upper limits. Offshore options also react on the same day when the fix is weaker than analysts expected, while onshore options do not. Overall, option prices show more faith in how the PBoC manages the yuan than in the 2\% band.
 \end{abstract}
 
 \input{sec1-intro}
