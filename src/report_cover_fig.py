@@ -2,6 +2,8 @@
 
 Each hill is the average one-month risk-neutral density of typical days in a distance group
 (the middle three-fifths of days by frozen-edge break probability), lightly smoothed. The
+white lines split the hill into ten layers, each the contribution of about a tenth of those
+days, from the lowest break probability at the bottom to the highest at the top. The
 labels are the frozen-fix group medians in tab_break_by_distance.tex. Saved as a 300-dpi image only, because
 a vector file would store values derived from licensed data.
 
@@ -64,14 +66,17 @@ def main():
         for i, (lo, hi, lab) in enumerate(BINS):
             e = m.index[(m.market == mk) & (m.d > lo) & (m.d <= hi)]
             r = m.p_svi[e].rank(pct=True)
-            y = gaussian_filter1d(q[e[(r > .2) & (r <= .8)]].mean(0), 7)
+            typ = e[(r > .2) & (r <= .8)]
+            y = gaussian_filter1d(q[typ].mean(0), 7)
             med, base, z = 100 * m.p_svi[e].median(), (4 - i) * STEP, 10 * i + 5
             print(f"VERIFY: {mk} {lab}: {len(e)} days, median {med:.1f}%, area drawn {100 * np.trapezoid(y[x >= -1e-9], x[x >= -1e-9]):.1f}%")
             ax.fill_between(x[v], base, base + y[v], color="white", lw=0, zorder=z)
             shade(ax, x[inside], base, y[inside], body, z + 1)
             shade(ax, x[past], base, y[past], tail, z + 1)
-            for a in np.arange(.1, 1, .1):
-                ax.plot(x[v], base + a * y[v], color="white", lw=.5, alpha=.6, zorder=z + 2)
+            cum = 0
+            for g in np.array_split(typ[np.argsort(m.p_svi[typ].to_numpy())], 10)[:-1]:
+                cum = cum + gaussian_filter1d(q[g].sum(0) / len(typ), 7)
+                ax.plot(x[v], base + cum[v], color="white", lw=.55, alpha=.7, zorder=z + 2)
             ax.plot(x[v], base + y[v], color=col, lw=1.1, zorder=z + 3)
             ax.plot([X0, X1], [base] * 2, color=AX, lw=.5, zorder=z + 3)
             ax.text(X1 - .04, base + .045, f"{med:.0f}%", ha="right", color=col, fontsize=12.5, zorder=99, **BOLD)
