@@ -24,9 +24,12 @@
 \renewcommand{\floatpagefraction}{0.75}
 \setcounter{totalnumber}{4}
 
-% \figw{file}{caption}{label}: a full-width figure, caption below
-\newcommand{\figw}[3]{\begin{figure}[htbp]\centering
-  \includegraphics[width=\linewidth]{#1}\caption{#2}\label{#3}\end{figure}}
+% \chart[shift]{file}: a full-width chart moved left by shift, so that the plot area is
+% centred on the page and its axis labels hang outside.
+\newcommand{\chart}[2][0in]{\makebox[\linewidth][l]{\hspace*{-#1}\includegraphics[width=\linewidth]{#2}}}
+% \figw[shift]{file}{caption}{label}: a chart with its caption below
+\newcommand{\figw}[4][0in]{\begin{figure}[htbp]\centering
+  \chart[#1]{#2}\caption{#3}\label{#4}\end{figure}}
 
 % Abstract set at 12pt across the full text width, on its own page.
 \renewenvironment{abstract}%

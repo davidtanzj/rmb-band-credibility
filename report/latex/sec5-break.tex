@@ -44,12 +44,12 @@ Table~\ref{tab:bydist} and Figure~\ref{fig:headline} sort the probabilities by d
 \end{table}
 
 \begin{figure}[htbp]\centering
-  \includegraphics[width=\linewidth]{fig11_break_prob_by_distance.pdf}
+  \chart[0.21in]{fig11_break_prob_by_distance.pdf}
   \caption{Median one-month risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends above the onshore weak band edge, by the distance from the 16:30 close to the edge on the quote date. With the edge frozen at today's fix, probabilities rise steadily towards the edge. With the edge moving with the fix, the band carries option value only within about 100 basis points.}
   \label{fig:headline}
 \end{figure}
 
-\figw{fig10_break_prob_1m.pdf}{Risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends a one-month option's life above the onshore weak edge. Top: the edge stays at 1.02 times the quote-date fix. Bottom: the fix follows spot by a trailing one-year tracking rule, so the edge moves with it.}{fig:break1m}
+\figw[0.21in]{fig10_break_prob_1m.pdf}{Risk-neutral probability that USD/CNY (onshore) or USD/CNH (offshore) ends a one-month option's life above the onshore weak edge. Top: the edge stays at 1.02 times the quote-date fix. Bottom: the fix follows spot by a trailing one-year tracking rule, so the edge moves with it.}{fig:break1m}
 
 Near the edge the moving-edge probability is higher than the frozen one (40.9\% against 30.3\% onshore), but the model causes the gap. Trailing estimates of $\beta$ fell to 0.51 in 2024 and 0.38 in 2025, so the fix was expected to follow spot only partly, while the fix's unexplained moves are scaled up by $1/(1-\beta)$. Without the noise term the near-edge median is 29.1\%, so near the edge the frozen figure is the headline.
 
@@ -57,7 +57,7 @@ The frozen-edge event can be checked against outcomes, and on average the market
 
 Within 25 basis points of the edge, offshore options price a break 15 percentage points likelier than onshore options. Almost all of that gap comes from CNH's level rather than its smile, since on those days CNH spot traded a median 20 basis points weaker than CNY and its forward 33 basis points weaker. Moving the CNH density onto the CNY forward, so that only the smile's shape differs, shrinks the gap to 0.4 percentage points.
 
-\figw{fig12_calibration_frozen.pdf}{Frozen-edge break probability against outcomes, one-month options. Days are grouped by priced probability, and the vertical axis is the share whose spot one month later ended above the quote-date edge. Overlapping horizons mean the groups are far from independent.}{fig:calib}
+\figw[0.18in]{fig12_calibration_frozen.pdf}{Frozen-edge break probability against outcomes, one-month options. Days are grouped by priced probability, and the vertical axis is the share whose spot one month later ended above the quote-date edge. Overlapping horizons mean the groups are far from independent.}{fig:calib}
 
 
 \subsection{A model-free bound}
@@ -78,7 +78,7 @@ where $\ell$ is a lognormal density. The mixture's mean is held at the forward, 
 
 The median one-month $\pi$ is 8.0\% onshore and 8.7\% offshore, close to the frozen-edge probabilities. By year it peaks at 16\% onshore in 2015 and at 12--15\% in 2022 and 2024, and it is under 1\% in 2025 and 2026. Within 25 basis points of the edge it is about 40\% onshore and 55\% offshore (Table~\ref{tab:bydist}), and Figure~\ref{fig:mixday} shows the fit on one such day. Far from the edge the model fits both markets about equally well, but within 25 basis points it fits the onshore smile much better, with a median error of 0.16 against 0.27 vol points (Figure~\ref{fig:mixdist}).
 
-\figw{fig13_mixture_edge_day.pdf}{Onshore one-month risk-neutral density on 2 July 2024, when spot was 3 pips from the weak edge, and the two parts of the fitted realignment model: a band that holds (density cut off at the edge) and a break (density centred beyond it). The break part carries 41\% of the weight.}{fig:mixday}
+\figw[0.09in]{fig13_mixture_edge_day.pdf}{Onshore one-month risk-neutral density on 2 July 2024, when spot was 3 pips from the weak edge, and the two parts of the fitted realignment model: a band that holds (density cut off at the edge) and a break (density centred beyond it). The break part carries 41\% of the weight.}{fig:mixday}
 
-\figw{fig14_mixture_by_distance.pdf}{One-month realignment model by distance from the onshore 16:30 close to the weak edge. Left: median break weight. Right: median fit error of the model against the SVI smile, in vol points.}{fig:mixdist}
+\figw[0.22in]{fig14_mixture_by_distance.pdf}{One-month realignment model by distance from the onshore 16:30 close to the weak edge. Left: median break weight. Right: median fit error of the model against the SVI smile, in vol points.}{fig:mixdist}
 

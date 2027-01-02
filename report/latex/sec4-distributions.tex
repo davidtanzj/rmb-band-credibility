@@ -27,17 +27,17 @@ After repair no smile fails either arbitrage test, and 161 (0.5\%) are flagged b
 
 On the day spot came closest to the edge, the edge sat inside the quoted range near the 25-delta call (Figure~\ref{fig:smileedge}), so on the days that matter the break probability comes from quotes rather than extrapolation. Ordinary days are different. The edge lies beyond the one-month 10-delta call on 30\% of headline days, and past about three standard deviations the price of a call struck at the edge depends on the model (Figure~\ref{fig:svivv}). Figure~\ref{fig:surfaces} shows a full surface on a stress day.
 
-\figw{fig4_smile_and_edge.pdf}{One-month smiles on 15 January 2025, when USD/CNY closed 1.7 pips inside the weak edge. Dots are derived from market quotes, and lines are fitted SVI smiles. The shaded area lies beyond that day's edge.}{fig:smileedge}
+\figw[0.23in]{fig4_smile_and_edge.pdf}{One-month smiles on 15 January 2025, when USD/CNY closed 1.7 pips inside the weak edge. Dots are derived from market quotes, and lines are fitted SVI smiles. The shaded area lies beyond that day's edge.}{fig:smileedge}
 
-\figw{fig5_surfaces.pdf}{Implied volatility by tenor and delta on 28 September 2022, in per cent. The right panel shows offshore minus onshore, in volatility points.}{fig:surfaces}
+\figw[0.21in]{fig5_surfaces.pdf}{Implied volatility by tenor and delta on 28 September 2022, in per cent. The right panel shows offshore minus onshore, in volatility points.}{fig:surfaces}
 
-\figw{fig6_svi_vs_vv.pdf}{Onshore one-month smile on 25 November 2026 under SVI and vanna--volga. Dots are derived from market quotes, and vanna--volga uses the middle three only. No quotes exist in the shaded region.}{fig:svivv}
+\figw[0.26in]{fig6_svi_vs_vv.pdf}{Onshore one-month smile on 25 November 2026 under SVI and vanna--volga. Dots are derived from market quotes, and vanna--volga uses the middle three only. No quotes exist in the shaded region.}{fig:svivv}
 
 Figures~\ref{fig:densities}--\ref{fig:bowley} summarise the densities. The one-month standard deviation of $S_T/F$ has a median of 1.5\% in both markets, and Bowley skewness is positive in most years, so the market usually puts more weight on a weaker yuan. In 2024 and 2025, with spot close to the edge, skewness turned negative in both markets (one-month medians of $-0.06$ and $-0.08$ onshore), which means the weak-yuan tail carried less probability than the strong-yuan tail.
 
-\figw{fig7_densities_edge_day.pdf}{Risk-neutral densities of USD/CNY and USD/CNH at one-month expiry on 15 January 2025, from the fitted SVI smiles. The dashed line is that day's weak edge, and the edge at expiry moves with the fix.}{fig:densities}
+\figw[0.09in]{fig7_densities_edge_day.pdf}{Risk-neutral densities of USD/CNY and USD/CNH at one-month expiry on 15 January 2025, from the fitted SVI smiles. The dashed line is that day's weak edge, and the edge at expiry moves with the fix.}{fig:densities}
 
-\figw{fig8_cny_1m_range_vs_edge.pdf}{Onshore one-month risk-neutral distribution of USD/CNY at expiry: median and 5--95 and 1--99 percentile ranges, against the weak edge on the quote date.}{fig:range}
+\figw[0.26in]{fig8_cny_1m_range_vs_edge.pdf}{Onshore one-month risk-neutral distribution of USD/CNY at expiry: median and 5--95 and 1--99 percentile ranges, against the weak edge on the quote date.}{fig:range}
 
-\figw{fig9_quantile_skew.pdf}{One-month quantile (Bowley) skewness of the risk-neutral distribution. Positive values put more probability on a weaker yuan.}{fig:bowley}
+\figw[0.28in]{fig9_quantile_skew.pdf}{One-month quantile (Bowley) skewness of the risk-neutral distribution. Positive values put more probability on a weaker yuan.}{fig:bowley}
 
