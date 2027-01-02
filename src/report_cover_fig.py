@@ -4,8 +4,8 @@ Each hill is the average one-month risk-neutral density of typical days in a dis
 (the middle three-fifths of days by frozen-edge break probability), lightly smoothed. The
 white lines split the hill into ten layers, each the contribution of about a tenth of those
 days, from the lowest break probability at the bottom to the highest at the top. The
-labels are the frozen-fix group medians in tab_break_by_distance.tex. Saved as a 300-dpi image only, because
-a vector file would store values derived from licensed data.
+labels are the frozen-fix group medians in tab_break_by_distance.tex. Saved as a 300-dpi
+image only, because a vector file would store values derived from licensed data.
 
 Reads   data/processed/step05_smiles.csv, step07_break_probs.csv
 Writes  report/figs/fig_cover.png
@@ -62,7 +62,7 @@ def main():
     v, inside, past = (x >= X0) & (x <= X1), (x >= X0) & (x <= 1e-9), (x <= X1) & (x >= -1e-9)
     f = plt.figure(figsize=(6.5, 4.35))
     for j, (mk, name, col, tail, body) in enumerate(MK):
-        ax = f.add_axes([.135 + .44 * j, .085, .42, .84])
+        ax = f.add_axes([.008 + .578 * j, .085, .406, .84])
         for i, (lo, hi, lab) in enumerate(BINS):
             e = m.index[(m.market == mk) & (m.d > lo) & (m.d <= hi)]
             r = m.p_svi[e].rank(pct=True)
@@ -80,15 +80,15 @@ def main():
             ax.plot(x[v], base + y[v], color=col, lw=1.1, zorder=z + 3)
             ax.plot([X0, X1], [base] * 2, color=AX, lw=.5, zorder=z + 3)
             ax.text(X1 - .04, base + .045, f"{med:.0f}%", ha="right", color=col, fontsize=12.5, zorder=99, **BOLD)
-            if j == 0:
-                ax.text(X0 - .15, base + .01, lab, ha="right", color=MUT, fontsize=9)
+            if j == 0:  # shared labels in the middle, so the chart is centred on the page
+                f.text(.5, .085 + .84 * (base + .045 + .02) / 1.89, lab, ha="center", va="center", color=MUT, fontsize=9)
         ax.plot([0, 0], [0, 4 * STEP + .55], color=EDGE, lw=1.3, zorder=98)
         ax.text(0, 1.82, name, ha="center", color=col, fontsize=10.5, **BOLD)
         ax.text(0, -.05, "Weak edge", ha="center", va="top", color=EDGE, fontsize=9.5)
         ax.text(X0 + .05, -.05, "Stronger yuan", va="top", color=MUT, fontsize=8.5)
         ax.text(X1, -.05, "Weaker yuan", ha="right", va="top", color=MUT, fontsize=8.5)
         ax.set_xlim(X0, X1); ax.set_ylim(-.02, 1.87); ax.axis("off")
-    f.text(.005, .78, "Distance from\nthe weak edge", color=INK, fontsize=9, va="center")
+    f.text(.5, .085 + .84 * (4 * STEP + .3) / 1.89, "Distance from\nthe weak edge", color=INK, fontsize=9, ha="center", va="center")
     f.savefig(ROOT / "report/figs/fig_cover.png", dpi=300, facecolor="white")
 
 
